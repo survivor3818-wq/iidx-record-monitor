@@ -10,17 +10,17 @@
 <body><main>
 <header><div><div class="eyebrow">BEATMANIA IIDX / BPIM2</div><div class="title">IIDX RECORD MONITOR</div><div class="sub">☆11・☆12 自己歴代BPI ＆ ミスカウントランキング</div></div><button id="refresh">↻　手動更新</button></header>
 <div class="status"><div id="status">未取得 — 「手動更新」を押してください</div><div id="updated">最終更新：--</div></div>
-<section class="panel"><h2>接続診断</h2><div id="environment" class="notice">BPIM2 API v2 を使用します。</div><div id="diagnostics"><div class="diag">手動更新すると、公式API v2の「歴代ベストスコア」と「全難易度スコア一覧」をそれぞれ取得します。</div></div></section>
+<section class="panel"><h2>接続診断</h2><div id="environment" class="notice">Cloudflare Worker経由でBPIM2 API v2（バージョン33・34統合）を使用します。</div><div id="diagnostics"><div class="diag">手動更新すると、Cloudflare Worker経由で33・34の記録を統合取得します。同一譜面はバージョン34を優先します。</div></div></section>
 <div class="grid">
 <section class="level"><h2>☆11 LEVEL 11</h2><div class="muted" id="count11">BPI 0件 / ミス 0件</div><div class="rankbox"><h3>BPI ワースト5</h3><p>自己歴代BPI（bestBpi）が低い順</p><div id="bpi11" class="empty">未取得</div></div><div class="rankbox"><h3>ミスカウント ワースト5</h3><p>全難易度スコア一覧の missCount が多い順</p><div id="miss11" class="empty">未取得</div></div></section>
 <section class="level"><h2>☆12 LEVEL 12</h2><div class="muted" id="count12">BPI 0件 / ミス 0件</div><div class="rankbox"><h3>BPI ワースト5</h3><p>自己歴代BPI（bestBpi）が低い順</p><div id="bpi12" class="empty">未取得</div></div><div class="rankbox"><h3>ミスカウント ワースト5</h3><p>全難易度スコア一覧の missCount が多い順</p><div id="miss12" class="empty">未取得</div></div></section>
 </div>
-<div class="foot">対象プロフィール：<a href="https://bpi2.poyashi.me/users/oToaNqetdtcVfQUbWPuoQXV83Uu1" target="_blank" rel="noopener">BPIM2プロフィールを開く ↗</a><br>取得先：公式API v2。BPIランキングは歴代ベストスコアの bestBpi のみ、ミスカウントランキングは全難易度スコア一覧の missCount のみを使用します。<br>API v2のレスポンスは body に格納されます。通信に失敗した場合は、CORS・公開設定・ネットワーク等の可能性を診断欄に表示します。</div>
+<div class="foot">対象プロフィール：<a href="https://bpi2.poyashi.me/users/oToaNqetdtcVfQUbWPuoQXV83Uu1" target="_blank" rel="noopener">BPIM2プロフィールを開く ↗</a><br>取得先：Cloudflare Worker経由のBPIM2 API v2（バージョン33・34統合）。BPIランキングは歴代ベストスコアの bestBpi のみ、ミスカウントランキングは全難易度スコア一覧の missCount のみを使用します。<br>Workerのレスポンス body を読み取ります。通信に失敗した場合は、CORS・公開設定・ネットワーク等の可能性を診断欄に表示します。</div>
 </main>
 <script>
 const USER='oToaNqetdtcVfQUbWPuoQXV83Uu1';
-const BASE='https://bpi2.poyashi.me/api/v2/users/'+USER;
-const URLS={best:BASE+'/scores/best-ever?currentVersion=34',all:BASE+'/all-scores/list?levels=11%2C12'};
+const BASE='https://iidx-bpim2-proxy.survivor3818.workers.dev';
+const URLS={best:BASE+'/best-ever',all:BASE+'/all-scores'};
 const $=id=>document.getElementById(id);
 function unwrap(json){if(json&&typeof json==='object'&&'error'in json){if(json.error)throw new Error(json.errorMessage||'API error');return json.body}return json}
 function arr(x){if(Array.isArray(x))return x;for(const k of ['items','data','scores','results'])if(Array.isArray(x?.[k]))return x[k];return null}
