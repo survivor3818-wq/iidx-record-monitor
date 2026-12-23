@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101522"><title>IIDX RECORD MONITOR</title>
+<style>
+:root{color-scheme:dark;--bg:#0c111b;--panel:#151e2d;--panel2:#1b2739;--line:#2b3a50;--text:#eef4ff;--muted:#9aabc2;--accent:#7dd3fc;--gold:#fbbf24;--red:#fb7185}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1a2a40 0,#0c111b 55%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom)}main{max-width:900px;margin:0 auto;padding:22px 0 36px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.eyebrow{font-size:11px;letter-spacing:.18em;color:var(--accent);font-weight:800}.title{font-size:24px;font-weight:850;letter-spacing:.02em;margin:5px 0}.sub{font-size:12px;color:var(--muted)}button{border:0;border-radius:13px;padding:13px 17px;background:linear-gradient(135deg,#38bdf8,#2563eb);color:#04111e;font-size:14px;font-weight:850;box-shadow:0 8px 24px #0284c744;cursor:pointer}button:disabled{opacity:.55;cursor:wait}.status{margin:16px 0;padding:11px 13px;border:1px solid var(--line);background:#111a28;border-radius:12px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.grid{display:grid;grid-template-columns:1fr;gap:14px}.level{border:1px solid var(--line);background:linear-gradient(180deg,#182437,#121a28);border-radius:18px;padding:15px;box-shadow:0 12px 30px #0003}.levelhead{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px}.levelname{font-size:21px;font-weight:900}.levelname span{color:var(--accent)}.count{font-size:11px;color:var(--muted)}.rankgrid{display:grid;grid-template-columns:1fr;gap:12px}.rank{background:#0e1623;border:1px solid #27374c;border-radius:14px;padding:12px;min-width:0}.rank h3{font-size:13px;margin:0 0 4px}.rank .hint{font-size:10px;color:var(--muted);margin-bottom:9px}.entry{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:8px;align-items:center;padding:9px 0;border-top:1px solid #243247}.entry:first-of-type{border-top:0}.num{font-size:12px;color:var(--muted);font-weight:800}.song{font-size:12px;font-weight:750;overflow-wrap:anywhere}.meta{font-size:10px;color:var(--muted);margin-top:3px}.value{text-align:right;font-size:14px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}.unit{font-size:9px;color:var(--muted);font-weight:600}.empty{font-size:12px;color:#7f91aa;padding:10px 0}.foot{color:var(--muted);font-size:10px;line-height:1.65;margin:16px 2px}.error{color:#fecdd3}.diagrow{padding:9px 0;border-top:1px solid #243247;font-size:11px;line-height:1.55}.diagrow:first-child{border-top:0}.ok{color:#86efac}.warn{color:#fbbf24}.bad{color:#fda4af}.diagdetail{color:var(--muted);overflow-wrap:anywhere;margin-top:3px}.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:2px 7px;margin-left:5px;font-size:10px}.profile{color:var(--accent);text-decoration:none}.spinner{display:inline-block;width:12px;height:12px;border:2px solid #ffffff44;border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite;vertical-align:-2px;margin-right:6px}@keyframes spin{to{transform:rotate(360deg)}}@media(min-width:680px){.grid{grid-template-columns:1fr 1fr}.rankgrid{grid-template-columns:1fr 1fr}.level{padding:17px}}
+</style></head><body><main>
+<header class="top"><div><div class="eyebrow">BEATMANIA IIDX / BPIM2</div><div class="title">IIDX RECORD MONITOR</div><div class="sub">自己歴代 BPI ＆ ミスカウントランキング</div></div><button id="refresh">↻　手動更新</button></header>
+<div class="status"><span id="status">データ未取得 — 「手動更新」を押してください</span><span id="updated">最終更新：--</span></div>
+<section class="level" style="margin-bottom:14px"><div class="levelhead"><div class="levelname">接続診断</div><div class="count" id="diagSummary">未診断</div></div><div id="diagnostics" class="empty">「手動更新」を押すと各APIの応答・HTTPステータス・取得件数・データ項目を確認します。</div></section>
+<div class="grid">
+<section class="level"><div class="levelhead"><div class="levelname"><span>☆11</span> LEVEL 11</div><div class="count" id="c11">-- 曲</div></div><div class="rankgrid"><div class="rank"><h3>BPI ワースト5</h3><div class="hint">自己歴代BPIが低い順</div><div id="bpi11" class="empty">未取得</div></div><div class="rank"><h3>ミスカウント ワースト5</h3><div class="hint">取得スコアのミスカウントが多い順</div><div id="miss11" class="empty">未取得</div></div></div></section>
+<section class="level"><div class="levelhead"><div class="levelname"><span>☆12</span> LEVEL 12</div><div class="count" id="c12">-- 曲</div></div><div class="rankgrid"><div class="rank"><h3>BPI ワースト5</h3><div class="hint">自己歴代BPIが低い順</div><div id="bpi12" class="empty">未取得</div></div><div class="rank"><h3>ミスカウント ワースト5</h3><div class="hint">取得スコアのミスカウントが多い順</div><div id="miss12" class="empty">未取得</div></div></div></section>
+</div>
+<div class="foot">対象プロフィール：<a class="profile" href="https://bpi2.poyashi.me/users/oToaNqetdtcVfQUbWPuoQXV83Uu1" target="_blank" rel="noopener">BPIM2プロフィールを開く ↗</a><br>集計：BPIランキングは「歴代ベストスコア」APIの bestBpi を使用。ミスカウントランキングは「全難易度スコア一覧」APIの missCount を使用します。<br>※BPIM2側の公開設定・API仕様・ブラウザの通信制限により取得できない場合があります。認証キーはこのページに保存しません。</div>
+</main><script>
+const USER='oToaNqetdtcVfQUbWPuoQXV83Uu1';
+const BASE='https://bpi2.poyashi.me';
+const API=BASE+'/api/v1';
+const CURRENT_VERSION='33'; // BPIM2公開ページで確認できる現行表示バージョン。必要ならAPI応答に合わせて更新。
+const $=id=>document.getElementById(id);
+const fmt=v=>Number.isFinite(Number(v))?Number(v).toLocaleString('ja-JP'):'--';
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(target,items,field,desc){const el=$(target);if(!items.length){el.className='empty';el.textContent='該当データなし';return}el.className='';el.innerHTML=items.slice(0,5).map((x,i)=>`<div class="entry"><div class="num">${i+1}.</div><div><div class="song">${esc(x.title||x.songTitle||'（曲名不明）')}</div><div class="meta">${esc(x.difficulty||x.chartDifficulty||'')} ／ ☆${esc(x.difficultyLevel??x.level??'')}</div></div><div class="value">${desc(x[field])}<div class="unit">${field==='bestBpi'||field==='bpi'?'BPI':'ミス'}</div></div></div>`).join('')}
+function rowsOf(data){if(Array.isArray(data))return data;for(const k of ['items','data','scores','results'])if(Array.isArray(data?.[k]))return data[k];return null}
+function diagnostic(name,url,result){const el=$('diagnostics');if(el.dataset.started!=='1'){el.innerHTML='';el.dataset.started='1'}const row=document.createElement('div');row.className='diagrow';const status=result.ok?'ok':'bad';row.innerHTML=`<div><strong>${esc(name)}</strong><span class="pill ${status}">${esc(result.label)}</span></div><div class="diagdetail">${esc(url)}<br>${esc(result.detail||'')}</div>`;el.appendChild(row)}
+async function probe(name,path){const url=BASE+path;const started=performance.now();try{const r=await fetch(url,{method:'GET',headers:{'Accept':'application/json'},cache:'no-store'});const ct=r.headers.get('content-type')||'不明';const text=await r.text();let data=null,parse='';try{data=JSON.parse(text)}catch(e){parse='JSON解析不可（HTML等の可能性）'}const rows=rowsOf(data);const keys=rows?.[0]?Object.keys(rows[0]).join(', '):(data&&typeof data==='object'?Object.keys(data).join(', '):'項目を判定できません');const detail=`HTTP ${r.status} / ${ct} / ${(performance.now()-started).toFixed(0)}ms / ${rows?rows.length+'件':'配列形式を確認できず'} / 項目: ${keys}${parse?' / '+parse:''}`;const result={ok:r.ok,label:r.ok?'HTTP '+r.status:'HTTP '+r.status,detail,url,data,rows};diagnostic(name,url,result);return result}catch(e){const msg=e?.message||String(e);const result={ok:false,label:'通信失敗',detail:`${msg}。CORS・ネットワーク・URL不正のいずれかをブラウザだけでは区別できない場合があります。`,url,error:e};diagnostic(name,url,result);return result}}
+async function refresh(){const btn=$('refresh');btn.disabled=true;btn.innerHTML='<span class="spinner"></span>診断・取得中';$('status').textContent='BPIM2のAPIへ接続しています…';$('status').className='';$('diagnostics').innerHTML='';$('diagnostics').dataset.started='1';$('diagSummary').textContent='診断中';
+try{
+// BPIM2トップページが案内する公開REST APIと、従来候補の2系統を個別に検査する。
+const results=await Promise.all([
+probe('公開REST API（スコア一覧）',`/api/v1/users/${USER}/scores?version=${CURRENT_VERSION}&levels=11%2C12`),
+probe('自己歴代候補API',`/users/${USER}/scores/best-ever`),
+probe('全スコア一覧候補API',`/users/${USER}/all-scores/list?levels=11%2C12`)
+]);
+const publicApi=results[0];
+const best=results[1];
+const all=results[2];
+const bestRows=best.rows||[];const allRows=all.rows||[];const publicRows=publicApi.rows||[];
+// データの実際のキーを検査し、存在しない項目を推測で補完しない。
+const bpiRows=(bestRows.length?bestRows:publicRows).filter(x=>Number(x.difficultyLevel??x.level)===11||Number(x.difficultyLevel??x.level)===12).filter(x=>x.bestBpi!==undefined||x.bpi!==undefined);
+const missRows=(allRows.length?allRows:publicRows).filter(x=>Number(x.difficultyLevel??x.level)===11||Number(x.difficultyLevel??x.level)===12).filter(x=>x.missCount!==undefined&&x.missCount!==null);
+const bpiField=bpiRows.some(x=>x.bestBpi!==undefined)?'bestBpi':'bpi';
+for(const lv of [11,12]){
+ const b=bpiRows.filter(x=>Number(x.difficultyLevel??x.level)===lv).sort((a,z)=>Number(a[bpiField])-Number(z[bpiField]));
+ const m=missRows.filter(x=>Number(x.difficultyLevel??x.level)===lv).sort((a,z)=>Number(z.missCount)-Number(a.missCount));
+ render('bpi'+lv,b,bpiField,v=>Number(v).toFixed(2));render('miss'+lv,m,'missCount',v=>fmt(v));
+ $('c'+lv).textContent=`BPI ${b.length}件 / ミス ${m.length}件`;
+}
+const okCount=results.filter(x=>x.ok).length;$('diagSummary').textContent=`成功 ${okCount}/3`;
+const dataReady=[11,12].some(lv=>bpiRows.some(x=>Number(x.difficultyLevel??x.level)===lv))||missRows.length>0;
+if(dataReady){$('status').textContent=`応答確認：BPI候補 ${bpiRows.length}件 / ミスカウント候補 ${missRows.length}件。項目とランキングを確認してください。`;$('updated').textContent='最終確認：'+new Date().toLocaleString('ja-JP')}
+else{$('status').textContent='APIへの接続診断は完了しましたが、ランキングに必要なデータ項目を特定できませんでした。下の診断結果を確認してください。';$('status').className='error';$('updated').textContent='最終確認：'+new Date().toLocaleString('ja-JP')}
+}catch(e){$('status').textContent='診断処理エラー：'+(e?.message||String(e));$('status').className='error';$('diagSummary').textContent='処理エラー'}
+finally{btn.disabled=false;btn.textContent='↻　手動更新'}}
+$('refresh').addEventListener('click',refresh);
+</script></body></html>
